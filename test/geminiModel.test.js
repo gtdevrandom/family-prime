@@ -10,6 +10,7 @@ test("retries an unavailable configured model with a currently listed Flash mode
     async json() {
       return {
         models: [
+          { name: "models/gemini-3.5-flash-lite", supportedGenerationMethods: ["generateContent"] },
           { name: "models/gemini-3-flash-preview", supportedGenerationMethods: ["generateContent"] },
           { name: "models/gemini-2.5-flash-lite", supportedGenerationMethods: ["generateContent"] },
           { name: "models/gemini-embedding-001", supportedGenerationMethods: ["embedContent"] }
@@ -23,7 +24,7 @@ test("retries an unavailable configured model with a currently listed Flash mode
       return {
         async generateContent(prompt) {
           assert.equal(prompt, "sort");
-          if (model !== "gemini-2.5-flash-lite") {
+          if (model !== "gemini-3.5-flash-lite") {
             throw Object.assign(new Error("model not found"), { status: 404 });
           }
           return "sorted";
@@ -34,7 +35,7 @@ test("retries an unavailable configured model with a currently listed Flash mode
 
   try {
     assert.equal(await generateWithGeminiModel(client, "sort", "old-model", "test-key"), "sorted");
-    assert.deepEqual(attemptedModels, ["old-model", "gemini-2.5-flash-lite"]);
+    assert.deepEqual(attemptedModels, ["old-model", "gemini-3.5-flash-lite"]);
   } finally {
     globalThis.fetch = originalFetch;
   }
